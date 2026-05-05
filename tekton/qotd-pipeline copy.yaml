@@ -1,0 +1,30 @@
+apiVersion: tekton.dev/v1beta1 
+kind: Pipeline 
+metadata:
+  name: qotd-build-and-deploy
+  labels:
+    sandbox: learn-pipelines
+    learn-pipelines: pipeline 
+spec: 
+  workspaces: 
+  - name: shared-workspace
+  params: 
+  - name: git-url
+    type: string
+    description: url of the git repo for the code of deployment
+    default: https://github.com/redhat-developer-demos/qotd.git
+  tasks: 
+  - name: fetch-repository
+    taskRef:
+      name: git-clone
+      kind: ClusterTask
+    workspaces:
+    - name: output
+      workspace: shared-workspace
+    params:
+    - name: url
+      value: $(params.git-url)
+    - name: subdirectory
+      value: ""
+    - name: deleteExisting
+      value: "true"

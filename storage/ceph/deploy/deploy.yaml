@@ -1,0 +1,38 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apollo-server-1
+  namespace: cp4ba-starter    
+spec:
+  selector: # Define the wrapping strategy
+    matchLabels: # Match all pods with the defined labels
+      app: apollo-server-1 # Labels follow the `name: value` template
+  template: # This is the template of the pod inside the deployment
+    metadata:
+      labels:
+        app: apollo-server-1
+    spec:
+      nodeSelector:
+        kubernetes.io/os: linux
+      containers:
+        - image: docker.io/kkr3k/apollo-server-1
+          name: apollo-server-1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          ports:
+            - containerPort: 4000
+              name: http
+          volumeMounts:
+          - name: volume1
+            mountPath: /tmp/vol1
+            readOnly: false
+      volumes:
+      - name: volume1
+        persistentVolumeClaim:
+          claimName: pvc1

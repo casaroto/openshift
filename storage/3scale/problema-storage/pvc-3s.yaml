@@ -1,0 +1,76 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  annotations:
+    volume.beta.kubernetes.io/storage-provisioner: kubernetes.io/azure-disk
+    volume.kubernetes.io/storage-provisioner: kubernetes.io/azure-disk
+  resourceVersion: '119202'
+  name: system-storage
+  uid: aabe1954-5cb6-4299-9d1c-d39a9fe1437b
+  creationTimestamp: '2023-07-14T19:39:40Z'
+  managedFields:
+    - manager: manager
+      operation: Update
+      apiVersion: v1
+      time: '2023-07-14T19:39:40Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:metadata':
+          'f:labels':
+            .: {}
+            'f:app': {}
+            'f:threescale_component': {}
+            'f:threescale_component_element': {}
+          'f:ownerReferences':
+            .: {}
+            'k:{"uid":"fc0bbf27-66f0-4f8b-ba03-eb0d30618ae2"}': {}
+        'f:spec':
+          'f:accessModes': {}
+          'f:resources':
+            'f:requests':
+              .: {}
+              'f:storage': {}
+          'f:volumeMode': {}
+    - manager: kube-controller-manager
+      operation: Update
+      apiVersion: v1
+      time: '2023-07-14T19:39:43Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:metadata':
+          'f:annotations':
+            'f:volume.beta.kubernetes.io/storage-provisioner': {}
+            'f:volume.kubernetes.io/storage-provisioner': {}
+    - manager: kube-scheduler
+      operation: Update
+      apiVersion: v1
+      time: '2023-07-14T19:39:44Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:metadata':
+          'f:annotations': {}
+  namespace: 3scale
+  ownerReferences:
+    - apiVersion: apps.3scale.net/v1alpha1
+      kind: APIManager
+      name: apimanage
+      uid: fc0bbf27-66f0-4f8b-ba03-eb0d30618ae2
+      controller: true
+      blockOwnerDeletion: true
+  finalizers:
+    - kubernetes.io/pvc-protection
+  labels:
+    app: 3scale-api-management
+    threescale_component: system
+    threescale_component_element: app
+spec:
+# trocar para once, por padrao vem como Many
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi
+  storageClassName: managed-premium
+  volumeMode: Filesystem
+status:
+  phase: Pending

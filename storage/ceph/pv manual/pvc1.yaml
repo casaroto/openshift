@@ -1,0 +1,25 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  annotations:
+    k8s.enterprisedb.io/nodeSerial: '1'
+    k8s.enterprisedb.io/operatorVersion: 1.18.1
+    k8s.enterprisedb.io/pvcStatus: ready
+    pv.kubernetes.io/bind-completed: 'yes'
+    volume.beta.kubernetes.io/storage-provisioner: openshift-storage.rbd.csi.ceph.com
+    volume.kubernetes.io/storage-provisioner: openshift-storage.rbd.csi.ceph.com
+  name: pvc1
+  namespace: cp4ba-starter
+  uid: e9e33fc9-1f47-48e2-94c2-1713deb2d5b9
+  resourceVersion: '373106'    
+  finalizers:
+    - kubernetes.io/pvc-protection
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  volumeName: pv1
+  storageClassName: ocs-storagecluster-ceph-rbd
+  volumeMode: Filesystem

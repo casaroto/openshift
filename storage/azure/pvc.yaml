@@ -1,0 +1,21 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  annotations:
+    #pv.kubernetes.io/bind-completed: 'yes'
+    #pv.kubernetes.io/bound-by-controller: 'yes'
+    volume.beta.kubernetes.io/storage-provisioner: kubernetes.io/azure-disk
+    volume.kubernetes.io/storage-provisioner: kubernetes.io/azure-disk
+  name: pvc1
+  creationTimestamp: '2023-07-14T19:39:40Z'
+  namespace: 3scale
+  finalizers:
+    - kubernetes.io/pvc-protection
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: managed-premium
+  volumeMode: Filesystem

@@ -1,0 +1,78 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  annotations:
+    volume.beta.kubernetes.io/storage-provisioner: kubernetes.io/azure-disk
+    volume.kubernetes.io/selected-node: itzaro-p3qveut-tscf8-worker-eastus1-wqlxt
+    volume.kubernetes.io/storage-provisioner: kubernetes.io/azure-disk
+  resourceVersion: '90417'
+  name: system-storage
+  uid: d94d15d1-85a5-409c-90e1-b0379260ce61
+  creationTimestamp: '2023-07-14T18:31:54Z'
+  managedFields:
+    - manager: manager
+      operation: Update
+      apiVersion: v1
+      time: '2023-07-14T18:31:54Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:metadata':
+          'f:labels':
+            .: {}
+            'f:app': {}
+            'f:threescale_component': {}
+            'f:threescale_component_element': {}
+          'f:ownerReferences':
+            .: {}
+            'k:{"uid":"b29828f2-23af-4b61-aa20-edbfc9f56f2d"}': {}
+        'f:spec':
+          'f:accessModes': {}
+          'f:resources':
+            'f:requests':
+              .: {}
+              'f:storage': {}
+          'f:volumeMode': {}
+    - manager: kube-controller-manager
+      operation: Update
+      apiVersion: v1
+      time: '2023-07-14T18:31:58Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:metadata':
+          'f:annotations':
+            'f:volume.beta.kubernetes.io/storage-provisioner': {}
+            'f:volume.kubernetes.io/storage-provisioner': {}
+    - manager: kube-scheduler
+      operation: Update
+      apiVersion: v1
+      time: '2023-07-14T18:33:20Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        'f:metadata':
+          'f:annotations':
+            .: {}
+            'f:volume.kubernetes.io/selected-node': {}
+  namespace: 3scale
+  ownerReferences:
+    - apiVersion: apps.3scale.net/v1alpha1
+      kind: APIManager
+      name: apimanager
+      uid: b29828f2-23af-4b61-aa20-edbfc9f56f2d
+      controller: true
+      blockOwnerDeletion: true
+  finalizers:
+    - kubernetes.io/pvc-protection
+  labels:
+    app: 3scale-api-management
+    threescale_component: system
+    threescale_component_element: app
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Mi
+  storageClassName: slow
+  volumeMode: Filesystem
+status:
+  phase: Pending

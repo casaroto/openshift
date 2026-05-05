@@ -1,0 +1,48 @@
+kind: PersistentVolume
+apiVersion: v1
+metadata:
+  name: pv-para-pvc-teste
+  uid: 27f9d36d-8c84-4f54-aab1-2a2e24244129
+  resourceVersion: '38250'
+  creationTimestamp: '2023-07-13T00:07:23Z'
+  labels:
+    topology.kubernetes.io/region: us-east-2
+    topology.kubernetes.io/zone: us-east-2c
+  annotations:
+    kubernetes.io/createdby: aws-ebs-dynamic-provisioner
+    pv.kubernetes.io/bound-by-controller: 'yes'
+    pv.kubernetes.io/provisioned-by: kubernetes.io/aws-ebs
+  finalizers:
+    - kubernetes.io/pv-protection 
+spec:
+  capacity:
+    storage: 100Mi
+  awsElasticBlockStore:
+    volumeID: 'aws://us-east-2c/vol-08c2ad44d95299f31'
+    fsType: ext4
+  accessModes:
+    - ReadWriteOnce
+  claimRef:
+    kind: PersistentVolumeClaim
+    namespace: 3scale
+    name: pvc-teste
+    uid: f91cff47-d8b0-4dff-b614-4e0bab824bf0
+    apiVersion: v1
+    resourceVersion: '43348'
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: gp2
+  volumeMode: Filesystem
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: topology.kubernetes.io/zone
+              operator: In
+              values:
+                - us-east-2c
+            - key: topology.kubernetes.io/region
+              operator: In
+              values:
+                - us-east-2
+status:
+  phase: Bound

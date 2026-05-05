@@ -1,0 +1,30 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  annotations:
+    pv.kubernetes.io/bind-completed: 'yes'
+    volume.beta.kubernetes.io/storage-provisioner: kubernetes.io/aws-ebs
+    volume.kubernetes.io/selected-node: ip-10-0-240-157.us-east-2.compute.internal
+    volume.kubernetes.io/storage-provisioner: kubernetes.io/aws-ebs
+  resourceVersion: '36998'
+  name: pvc-teste
+  uid: 8a83f82a-0c86-48bb-ac22-1920987903db
+  creationTimestamp: '2023-07-12T23:59:30Z'
+  namespace: 3scale
+  finalizers:
+    - kubernetes.io/pvc-protection
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Mi
+  volumeName: pv-para-pvc-teste
+  storageClassName: gp2
+  volumeMode: Filesystem
+status:
+  phase: Bound
+  accessModes:
+    - ReadWriteOnce
+  capacity:
+    storage: 100Mi
